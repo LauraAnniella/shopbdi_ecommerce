@@ -1,0 +1,118 @@
+<aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <a href="#" class="brand-icon">
+                <i class="fas fa-store-alt"></i>
+                <div>
+                    <div class="brand-text">VenteDash</div>
+                    <div class="brand-sub">Administration</div>
+                </div>
+            </a>
+        </div>
+        <ul class="nav-menu">
+            <li class="nav-label">Menu Principal</li>
+            <li><a href="{% url "dashboard"%}" class="active"><i class="fas fa-chart-pie"></i> Tableau de bord</a></li>
+            <li><a href="{% url 'avis' %}"><i class="fas fa-star"></i> Avis</a></li>
+            <li><a href="{% url 'categorie' %}"><i class="fas fa-tags"></i> Catégories</a></li>
+            <li><a href="{% url 'commande' %}"><i class="fas fa-shopping-cart"></i> Commandes <span class="badge">12</span></a></li>
+            <li><a href="#wishlist"><i class="fas fa-heart"></i> Liste de souhaits</a></li>
+            <li><a href="#produits"><i class="fas fa-box"></i> Produits</a></li>
+            <li><a href="#profils"><i class="fas fa-users"></i> Profils</a></li>
+            <li class="nav-label">Gestion</li>
+            <li><a href="#stock"><i class="fas fa-boxes"></i> Stock</a></li>
+            <li><a href="#rapports"><i class="fas fa-flag"></i> Rapports</a></li>
+            <li class="nav-label">Paramètres</li>
+            <li><a href="#config"><i class="fas fa-cog"></i> Configuration</a></li>
+        </ul>
+    </aside>
+    
+    <div class="top-header" id="dashboard">
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h2><i class="fas fa-chart-pie me-2" style="color: #667eea;"></i>Tableau de bord</h2>
+            </div>
+            <div class="header-actions">
+                <!-- Theme Toggle -->
+                <button class="theme-toggle" id="themeToggle" title="Changer le thème">
+                    <i class="fas fa-moon" id="themeIcon"></i>
+                </button>
+                
+                <!-- Notifications -->
+                <div style="position: relative;">
+                    <button class="btn-icon" id="notifToggle" title="Notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="notif-dot"></span>
+                    </button>
+                    <div class="notification-dropdown" id="notifDropdown">
+                        <div class="notif-header">
+                            <h6><i class="fas fa-bell me-2"></i>Notifications</h6>
+                            <span class="notif-count">3 nouvelles</span>
+                        </div>
+                        <div class="notif-list">
+                            <div class="notification-item">
+                                <div class="notif-icon blue"><i class="fas fa-shopping-cart"></i></div>
+                                <div class="notif-content">
+                                    <div class="notif-text"><strong>Nouvelle commande</strong> #1025 de Sophie Dubois</div>
+                                    <div class="notif-time">Il y a 5 min</div>
+                                </div>
+                            </div>
+                            <div class="notification-item">
+                                <div class="notif-icon green"><i class="fas fa-check-circle"></i></div>
+                                <div class="notif-content">
+                                    <div class="notif-text"><strong>Paiement validé</strong> pour la commande #1024</div>
+                                    <div class="notif-time">Il y a 18 min</div>
+                                </div>
+                            </div>
+                            <div class="notification-item">
+                                <div class="notif-icon orange"><i class="fas fa-star"></i></div>
+                                <div class="notif-content">
+                                    <div class="notif-text"><strong>Nouvel avis</strong> de Marc L. sur MacBook Air M3</div>
+                                    <div class="notif-time">Il y a 1h</div>
+                                </div>
+                            </div>
+                            <div class="notification-item">
+                                <div class="notif-icon pink"><i class="fas fa-heart"></i></div>
+                                <div class="notif-content">
+                                    <div class="notif-text"><strong>5 nouveaux produits</strong> ajoutés en liste de souhaits</div>
+                                    <div class="notif-time">Il y a 2h</div>
+                                </div>
+                            </div>
+                            <div class="notification-item">
+                                <div class="notif-icon blue"><i class="fas fa-box"></i></div>
+                                <div class="notif-content">
+                                    <div class="notif-text"><strong>Stock critique</strong> pour le produit #P03</div>
+                                    <div class="notif-time">Il y a 3h</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="notif-footer">
+                            <a href="#">Voir toutes les notifications <i class="fas fa-arrow-right ms-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gmail -->
+                <button class="btn-icon" id="gmailBtn" title="Gmail" onclick="window.open('https://mail.google.com','_blank')">
+                    <i class="fas fa-envelope"></i>
+                </button>
+
+                <!-- Profil utilisateur avec photo et déconnexion -->
+                <div class="dropdown">
+                    <div class="user-profile" data-bs-toggle="dropdown" aria-expanded="false">
+                        <div class="user-avatar">
+                            <img src="https://ui-avatars.com/api/?name=John+Doe&background=667eea&color=fff&size=36&bold=true" alt="Admin">
+                        </div>
+                        <span class="user-name">John Doe</span>
+                        <i class="fas fa-chevron-down" style="font-size:0.6rem;color:rgba(255,255,255,0.2);"></i>
+                    </div>
+                    <ul class="dropdown-menu dropdown-menu-custom dropdown-menu-end">
+                        <li><a class="dropdown-item" href="#"><i class="fas fa-user"></i> Mon profil</a></li>
+                        <li><a class="dropdown-item" href="#"><i class="fas fa-cog"></i> Paramètres</a></li>
+                        <li><a class="dropdown-item" href="#"><i class="fas fa-envelope"></i> Messages <span class="badge bg-danger" style="font-size:0.5rem;margin-left:auto;">3</span></a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-danger" href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Déconnexion</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>

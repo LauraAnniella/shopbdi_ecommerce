@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Finaliser la commande - ShopSCD{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h2 class="fw-bold mb-4"><i class="bi bi-bag-check me-2"></i>Finaliser ma commande</h2>
+
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="card">
+                <div class="card-header bg-primary text-white fw-bold">
+                    <i class="bi bi-geo-alt me-2"></i>Adresse de livraison & Paiement
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        {{ form|crispy }}
+                        <button type="submit" class="btn btn-success btn-lg w-100 mt-3">
+                            <i class="bi bi-check-circle me-2"></i>Confirmer la commande ({{ total_final }} BIF)
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card">
+                <div class="card-header bg-dark text-white fw-bold">
+                    <i class="bi bi-bag me-2"></i>Votre commande
+                </div>
+                <div class="card-body p-0">
+                    <ul class="list-group list-group-flush">
+                        {% for article in articles %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <div class="d-flex align-items-center gap-2">
+                                {% if article.produit.image %}
+                                <img src="{{ article.produit.image.url }}" style="width:40px;height:40px;object-fit:cover" class="rounded">
+                                {% endif %}
+                                <div>
+                                    <p class="mb-0 small fw-semibold">{{ article.produit.nom }}</p>
+                                    <small class="text-muted">x{{ article.quantite }}</small>
+                                </div>
+                            </div>
+                            <span class="fw-bold">{{ article.sous_total }} BIF</span>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                <div class="card-footer">
+                    <div class="d-flex justify-content-between">
+                        <span>Sous-total</span>
+                        <span>{{ panier.total }} BIF</span>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span>Livraison</span>
+                        <span>{{ frais_livraison }} BIF</span>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between fw-bold fs-5 text-danger">
+                        <span>Total</span>
+                        <span>{{ total_final }} BIF</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

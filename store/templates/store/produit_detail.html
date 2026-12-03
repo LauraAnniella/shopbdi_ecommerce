@@ -1,0 +1,168 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ produit.nom }} - ShopSCD{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'accueil' %}">Accueil</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'catalogue' %}">Catalogue</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'catalogue' %}?categorie={{ produit.categorie.slug }}">{{ produit.categorie.nom }}</a></li>
+            <li class="breadcrumb-item active">{{ produit.nom }}</li>
+        </ol>
+    </nav>
+
+    <div class="row g-5">
+        <!-- IMAGE -->
+        <div class="col-md-5">
+            <div class="sticky-top" style="top:20px">
+                {% if produit.image %}
+                <img src="{{ produit.image.url }}" class="img-fluid rounded-3 shadow" alt="{{ produit.nom }}">
+                {% else %}
+                <div class="bg-light rounded-3 d-flex align-items-center justify-content-center" style="height:350px">
+                    <i class="bi bi-image text-muted" style="font-size:5rem"></i>
+                </div>
+                {% endif %}
+
+                <!-- Galerie -->
+                {% if produit.images.all %}
+                <div class="d-flex gap-2 mt-3">
+                    {% for img in produit.images.all %}
+                    <img src="{{ img.image.url }}" class="rounded border" style="width:70px;height:70px;object-fit:cover;cursor:pointer;" alt="{{ img.alt }}">
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- INFOS -->
+        <div class="col-md-7">
+            <span class="badge bg-light text-dark border mb-2">{{ produit.categorie.nom }}</span>
+            <h1 class="fw-bold h2">{{ produit.nom }}</h1>
+
+            <!-- Note moyenne -->
+            {% if note_moyenne %}
+            <div class="d-flex align-items-center gap-2 mb-3">
+                <div class="text-warning">
+                    {% for i in "12345" %}
+                    {% if forloop.counter <= note_moyenne|floatformat:0|add:"0" %}
+                    <i class="bi bi-star-fill"></i>
+                    {% else %}
+                    <i class="bi bi-star"></i>
+                    {% endif %}
+                    {% endfor %}
+                </div>
+                <span class="text-muted small">({{ avis_liste.count }} avis)</span>
+            </div>
+            {% endif %}
+
+            <!-- Prix -->
+            <div class="mb-3">
+                <span class="fs-2 fw-bold text-danger">{{ produit.prix_actuel }} BIF</span>
+                {% if produit.en_promotion %}
+                <span class="fs-5 text-muted text-decoration-line-through ms-2">{{ produit.prix }} BIF</span>
+                <span class="badge bg-danger ms-2">-{{ produit.reduction_pourcent }}%</span>
+                {% endif %}
+            </div>
+
+            <!-- Stock -->
+            {% if produit.en_stock %}
+            <span class="badge bg-success mb-3"><i class="bi bi-check-circle me-1"></i>En stock ({{ produit.stock }} disponibles)</span>
+            {% else %}
+            <span class="badge bg-danger mb-3"><i class="bi bi-x-circle me-1"></i>Rupture de stock</span>
+            {% endif %}
+
+            <!-- Description -->
+            <div class="mb-4">
+                <h5 class="fw-semibold">Description</h5>
+                <p class="text-muted">{{ produit.description }}</p>
+            </div>
+
+            <!-- Actions -->
+            <div class="d-flex gap-3 flex-wrap">
+                {% if produit.en_stock %}
+                <a href="{% url 'ajouter_panier' produit.id %}" class="btn btn-primary btn-lg">
+                    <i class="bi bi-cart-plus me-2"></i>Ajouter au panier
+                </a>
+                {% endif %}
+                {% if user.is_authenticated %}
+                <a href="{% url 'toggle_souhait' produit.id %}" class="btn btn-outline-danger btn-lg">
+                    <i class="bi bi-heart{% if en_liste_souhaits %}-fill{% endif %} me-2"></i>
+                    {% if en_liste_souhaits %}Retirer des souhaits{% else %}Ajouter aux souhaits{% endif %}
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- AVIS -->
+    <div class="row mt-5">
+        <div class="col-md-8">
+            <h3 class="fw-bold mb-4">💬 Avis clients ({{ avis_liste.count }})</h3>
+
+            {% if avis_form %}
+            <div class="card mb-4 border-primary">
+                <div class="card-body">
+                    <h5>Laisser un avis</h5>
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label class="fw-semibold">Note</label>
+                            {{ avis_form.note }}
+                        </div>
+                        <div class="mb-3">
+                            <label class="fw-semibold">Commentaire</label>
+                            {{ avis_form.commentaire }}
+                        </div>
+                        <button class="btn btn-primary">Publier mon avis</button>
+                    </form>
+                </div>
+            </div>
+            {% endif %}
+
+            {% for avis in avis_liste %}
+            <div class="card mb-3">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <strong>{{ avis.utilisateur.username }}</strong>
+                        <small class="text-muted">{{ avis.created_at|date:"d/m/Y" }}</small>
+                    </div>
+                    <div class="text-warning my-1">
+                        {% for i in "12345" %}{% if forloop.counter <= avis.note %}<i class="bi bi-star-fill"></i>{% else %}<i class="bi bi-star"></i>{% endif %}{% endfor %}
+                    </div>
+                    <p class="mb-0">{{ avis.commentaire }}</p>
+                </div>
+            </div>
+            {% empty %}
+            <p class="text-muted">Aucun avis pour ce produit. Soyez le premier !</p>
+            {% endfor %}
+        </div>
+
+        <!-- Produits similaires -->
+        {% if produits_similaires %}
+        <div class="col-md-4">
+            <h5 class="fw-bold mb-3">Produits similaires</h5>
+            {% for p in produits_similaires %}
+            <div class="card mb-2">
+                <div class="row g-0">
+                    {% if p.image %}
+                    <div class="col-4">
+                        <img src="{{ p.image.url }}" class="img-fluid rounded-start h-100" alt="{{ p.nom }}" style="object-fit:cover">
+                    </div>
+                    {% endif %}
+                    <div class="col">
+                        <div class="card-body p-2">
+                            <p class="fw-semibold mb-1 small"><a href="{{ p.get_absolute_url }}" class="text-dark text-decoration-none">{{ p.nom }}</a></p>
+                            <span class="text-danger fw-bold">{{ p.prix_actuel }} BIF</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

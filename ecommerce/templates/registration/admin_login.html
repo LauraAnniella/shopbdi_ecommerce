@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Connexion Admin · 3D</title>
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ========== RESET & BASE ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #0b0b1e;
+            padding: 12px;
+            position: relative;
+            overflow: hidden;
+            perspective: 1000px;
+        }
+
+        /* ========== FOND AVEC PROFONDEUR 3D ========== */
+        .bg-3d {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            transform-style: preserve-3d;
+            perspective: 800px;
+            overflow: hidden;
+        }
+
+        .bg-3d .layer {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            transform-style: preserve-3d;
+            animation: rotateLayer 30s linear infinite;
+        }
+
+        .bg-3d .layer:nth-child(1) {
+            animation-duration: 35s;
+            animation-direction: reverse;
+        }
+        .bg-3d .layer:nth-child(2) {
+            animation-duration: 45s;
+        }
+
+        @keyframes rotateLayer {
+            0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1); }
+            100% { transform: rotateX(360deg) rotateY(180deg) rotateZ(360deg) scale(1.2); }
+        }
+
+        .bg-3d .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.25;
+            transform-style: preserve-3d;
+        }
+
+        .bg-3d .orb:nth-child(1) {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(102, 126, 234, 0.4), transparent 70%);
+            top: 10%;
+            left: 10%;
+            animation: orbFloat3D 12s ease-in-out infinite alternate;
+            transform: translateZ(-100px) rotateX(10deg);
+        }
+
+        .bg-3d .orb:nth-child(2) {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(118, 75, 162, 0.35), transparent 70%);
+            bottom: 10%;
+            right: 10%;
+            animation: orbFloat3D 15s ease-in-out infinite alternate-reverse;
+            transform: translateZ(100px) rotateY(-15deg);
+        }
+
+        .bg-3d .orb:nth-child(3) {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.2), transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) translateZ(-200px);
+            animation: orbFloat3D 18s ease-in-out infinite alternate;
+        }
+
+        .bg-3d .orb:nth-child(4) {
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, rgba(236, 72, 153, 0.15), transparent 70%);
+            top: 20%;
+            right: 20%;
+            animation: orbFloat3D 20s ease-in-out infinite alternate-reverse;
+            transform: translateZ(150px) rotateX(20deg);
+        }
+
+        @keyframes orbFloat3D {
+            0% {
+                transform: translateZ(-150px) rotateX(0deg) rotateY(0deg) scale(1);
+            }
+            33% {
+                transform: translateZ(100px) rotateX(15deg) rotateY(25deg) scale(1.1);
+            }
+            66% {
+                transform: translateZ(-50px) rotateX(-10deg) rotateY(-15deg) scale(0.9);
+            }
+            100% {
+                transform: translateZ(150px) rotateX(10deg) rotateY(30deg) scale(1.05);
+            }
+        }
+
+        /* ========== PARTICULES 3D ========== */
+        .particles-3d {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 0;
+            transform-style: preserve-3d;
+            perspective: 800px;
+        }
+
+        .particle-3d {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 50%;
+            transform-style: preserve-3d;
+            animation: particleFloat3D 25s linear infinite;
+        }
+
+        @keyframes particleFloat3D {
+            0% {
+                transform: translateY(100vh) translateZ(0px) rotateX(0deg) rotateY(0deg) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+                transform: translateY(80vh) translateZ(50px) rotateX(10deg) rotateY(20deg) scale(1);
+            }
+            90% {
+                opacity: 0.4;
+                transform: translateY(10vh) translateZ(-50px) rotateX(-10deg) rotateY(-20deg) scale(0.8);
+            }
+            100% {
+                transform: translateY(-10vh) translateZ(0px) rotateX(0deg) rotateY(0deg) scale(0.3);
+                opacity: 0;
+            }
+        }
+
+        /* ========== CONTAINER 3D ========== */
+        .login-container {
+            width: 100%;
+            max-width: 380px;
+            position: relative;
+            z-index: 1;
+            transform-style: preserve-3d;
+            animation: containerIn3D 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes containerIn3D {
+            0% {
+                opacity: 0;
+                transform: translateY(50px) translateZ(-100px) rotateX(10deg) rotateY(-5deg) scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) translateZ(0) rotateX(0deg) rotateY(0deg) scale(1);
+            }
+        }
+
+        /* ========== CARTE 3D ========== */
+        .login-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border-radius: 24px;
+            padding: 32px 24px 24px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            box-shadow: 
+                0 30px 80px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.03);
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.6s ease;
+            position: relative;
+            overflow: visible;
+        }
+
+        .login-card:hover {
+            transform: rotateX(2deg) rotateY(4deg) translateZ(10px);
+            box-shadow: 
+                0 40px 100px rgba(0, 0, 0, 0.6),
+                0 0 60px rgba(102, 126, 234, 0.05);
+        }
+
+        /* Effet de bordure 3D */
+        .login-card::before {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            border-radius: 24px;
+            padding: 1px;
+            background: conic-gradient(
+                from 0deg at 50% 50%,
+                transparent 0deg,
+                rgba(102, 126, 234, 0.15) 30deg,
+                rgba(118, 75, 162, 0.15) 90deg,
+                transparent 180deg,
+                rgba(16, 185, 129, 0.1) 270deg,
+                transparent 360deg
+            );
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            animation: borderRotate 8s linear infinite;
+            transform-style: preserve-3d;
+        }
+
+        @keyframes borderRotate {
+            0% { transform: rotate(0deg) translateZ(0px); }
+            100% { transform: rotate(360deg) translateZ(0px); }
+        }
+
+        /* Effet de réflexion 3D */
+        .login-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(
+                ellipse at 30% 20%,
+                rgba(255, 255, 255, 0.03) 0%,
+                transparent 60%
+            );
+            pointer-events: none;
+            transform: rotateX(15deg) rotateY(-10deg) translateZ(20px);
+            border-radius: 24px;
+        }
+
+        /* ========== HEADER 3D ========== */
+        .login-header {
+            text-align: center;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+            transform-style: preserve-3d;
+        }
+
+        .logo-wrapper {
+            display: inline-block;
+            position: relative;
+            margin-bottom: 10px;
+            transform-style: preserve-3d;
+            perspective: 400px;
+        }
+
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: #fff;
+            box-shadow: 
+                0 10px 30px rgba(102, 126, 234, 0.25),
+                0 0 60px rgba(102, 126, 234, 0.05);
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.6s ease;
+            transform-style: preserve-3d;
+            position: relative;
+        }
+
+        .logo-icon::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 22px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+            transform: translateZ(-10px);
+            filter: blur(15px);
+            opacity: 0.5;
+            transition: all 0.6s ease;
+        }
+
+        .logo-wrapper:hover .logo-icon {
+            transform: rotateY(15deg) rotateX(5deg) translateZ(15px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(102, 126, 234, 0.35);
+        }
+
+        .logo-wrapper:hover .logo-icon::before {
+            transform: translateZ(-20px);
+            opacity: 0.8;
+            filter: blur(20px);
+        }
+
+        .logo-badge {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #fff;
+            font-size: 0.4rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            border: 2px solid #0b0b1e;
+            transform: translateZ(20px);
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
+
+        .login-header h1 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0;
+            letter-spacing: -0.3px;
+            background: linear-gradient(135deg, #fff 70%, rgba(255,255,255,0.5));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            transform: translateZ(5px);
+        }
+
+        .login-header .subtitle {
+            color: rgba(255, 255, 255, 0.25);
+            font-size: 0.7rem;
+            font-weight: 400;
+            margin: 2px 0 0;
+            transform: translateZ(2px);
+        }
+
+        .login-header .subtitle i {
+            color: #667eea;
+            margin-right: 4px;
+        }
+
+        /* ========== ALERTES ========== */
+        .messages-container {
+            margin-bottom: 14px;
+            position: relative;
+            z-index: 1;
+            transform-style: preserve-3d;
+        }
+
+        .alert {
+            border-radius: 12px;
+            border: none;
+            padding: 8px 14px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            backdrop-filter: blur(8px);
+            animation: alertIn3D 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            margin-bottom: 8px;
+            transform-style: preserve-3d;
+        }
+
+        @keyframes alertIn3D {
+            0% {
+                opacity: 0;
+                transform: translateY(-15px) translateZ(-30px) rotateX(10deg);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) translateZ(0) rotateX(0deg);
+            }
+        }
+
+        .alert i { margin-right: 8px; font-size: 0.85rem; }
+        .alert .btn-close { filter: invert(1); opacity: 0.2; width: 0.7rem; height: 0.7rem; }
+        .alert-success {
+            background: rgba(16, 185, 129, 0.08);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.06);
+        }
+        .alert-danger {
+            background: rgba(239, 68, 68, 0.08);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.06);
+        }
+        .alert-warning {
+            background: rgba(251, 191, 36, 0.08);
+            color: #fbbf24;
+            border: 1px solid rgba(251, 191, 36, 0.06);
+        }
+        .alert-info {
+            background: rgba(59, 130, 246, 0.08);
+            color: #60a5fa;
+            border: 1px solid rgba(59, 130, 246, 0.06);
+        }
+
+        /* ========== FORMULAIRE ========== */
+        .form-group {
+            margin-bottom: 14px;
+            position: relative;
+            z-index: 1;
+            transform-style: preserve-3d;
+        }
+
+        .form-group label {
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 4px;
+            font-size: 0.7rem;
+            letter-spacing: 0.2px;
+            transition: color 0.2s;
+            transform: translateZ(2px);
+        }
+
+        .form-group label i {
+            margin-right: 6px;
+            color: #667eea;
+            font-size: 0.65rem;
+        }
+
+        .form-group:focus-within label {
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        .input-group-custom {
+            position: relative;
+            transform-style: preserve-3d;
+        }
+
+        .input-group-custom .input-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%) translateZ(5px);
+            color: rgba(255, 255, 255, 0.1);
+            font-size: 0.75rem;
+            z-index: 2;
+            transition: all 0.3s ease;
+        }
+
+        .input-group-custom:focus-within .input-icon {
+            color: #667eea;
+            transform: translateY(-50%) translateZ(10px) scale(1.05);
+        }
+
+        .input-group-custom .form-control {
+            padding: 10px 14px 10px 38px;
+            border: 1.5px solid rgba(255, 255, 255, 0.04);
+            border-radius: 12px;
+            font-size: 0.82rem;
+            background: rgba(255, 255, 255, 0.02);
+            color: #fff;
+            height: 42px;
+            width: 100%;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+        }
+
+        .input-group-custom .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.08);
+            font-weight: 300;
+        }
+
+        .input-group-custom .form-control:focus {
+            border-color: rgba(102, 126, 234, 0.35);
+            background: rgba(255, 255, 255, 0.04);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.05), 0 10px 30px rgba(0,0,0,0.2);
+            outline: none;
+            transform: translateZ(5px) scale(1.01);
+        }
+
+        .input-group-custom .form-control.error {
+            border-color: rgba(239, 68, 68, 0.3);
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.05);
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%) translateZ(5px);
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            padding: 0;
+            font-size: 0.8rem;
+            z-index: 2;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-password:hover {
+            color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-50%) translateZ(10px) scale(1.05);
+        }
+
+        /* ========== OPTIONS ========== */
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            position: relative;
+            z-index: 1;
+            flex-wrap: wrap;
+            gap: 4px;
+            transform-style: preserve-3d;
+        }
+
+        .form-options .form-check {
+            margin: 0;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .form-options .form-check-input {
+            border-radius: 4px;
+            border: 2px solid rgba(255, 255, 255, 0.06);
+            background: transparent;
+            cursor: pointer;
+            width: 14px;
+            height: 14px;
+            margin-top: 0;
+            transition: all 0.3s ease;
+            transform: translateZ(2px);
+        }
+
+        .form-options .form-check-input:checked {
+            background-color: #667eea;
+            border-color: #667eea;
+            box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.1), 0 4px 15px rgba(102, 126, 234, 0.2);
+            transform: translateZ(5px) scale(1.05);
+        }
+
+        .form-options .form-check-input:focus {
+            box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.08);
+        }
+
+        .form-options .form-check-label {
+            color: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            margin-left: 6px;
+            font-size: 0.7rem;
+            transition: all 0.3s ease;
+            transform: translateZ(2px);
+        }
+
+        .form-options .form-check-label:hover {
+            color: rgba(255, 255, 255, 0.5);
+            transform: translateZ(5px);
+        }
+
+        .form-options a {
+            color: rgba(255, 255, 255, 0.2);
+            text-decoration: none;
+            font-size: 0.7rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transform: translateZ(2px);
+            cursor: pointer;
+        }
+
+        .form-options a:hover {
+            color: #667eea;
+            transform: translateZ(8px) translateX(2px);
+        }
+
+        .form-options a i {
+            font-size: 0.6rem;
+        }
+
+        /* ========== BOUTON 3D ========== */
+        .btn-login {
+            width: 100%;
+            padding: 11px 14px;
+            border: none;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #fff;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            height: 42px;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.15);
+        }
+
+        .btn-login::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #764ba2, #667eea);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            transform: translateZ(-1px);
+        }
+
+        .btn-login:hover {
+            transform: translateY(-3px) translateZ(15px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(102, 126, 234, 0.3), 0 0 80px rgba(102, 126, 234, 0.05);
+        }
+
+        .btn-login:hover::before {
+            opacity: 1;
+        }
+
+        .btn-login:active {
+            transform: translateY(0) translateZ(0) scale(0.97);
+        }
+
+        .btn-login .btn-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            position: relative;
+            z-index: 1;
+            transform: translateZ(2px);
+        }
+
+        .btn-login .spinner {
+            display: none;
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(255,255,255,0.2);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .btn-login.loading .spinner {
+            display: inline-block;
+        }
+        .btn-login.loading .btn-text {
+            display: none;
+        }
+        .btn-login.loading {
+            opacity: 0.8;
+            transform: scale(0.98) translateZ(0px);
+        }
+
+        .btn-login .shine {
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
+            animation: shineMove 4s ease-in-out infinite;
+            pointer-events: none;
+            transform: translateZ(1px);
+        }
+
+        @keyframes shineMove {
+            0% { left: -100%; }
+            50% { left: 100%; }
+            100% { left: 100%; }
+        }
+
+        /* ========== MODAL MOT DE PASSE OUBLIÉ ========== */
+        .modal-3d {
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+        }
+
+        .modal-3d .modal-content {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 20px;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5);
+            color: #fff;
+            transform-style: preserve-3d;
+            perspective: 800px;
+            animation: modalIn3D 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes modalIn3D {
+            0% {
+                opacity: 0;
+                transform: scale(0.9) rotateX(10deg) translateZ(-50px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotateX(0deg) translateZ(0);
+            }
+        }
+
+        .modal-3d .modal-header {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 20px 24px 12px;
+        }
+
+        .modal-3d .modal-header .btn-close {
+            filter: invert(1);
+            opacity: 0.3;
+            transition: all 0.3s ease;
+        }
+
+        .modal-3d .modal-header .btn-close:hover {
+            opacity: 0.8;
+            transform: rotate(90deg) scale(1.1);
+        }
+
+        .modal-3d .modal-body {
+            padding: 20px 24px;
+        }
+
+        .modal-3d .modal-footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 12px 24px 20px;
+        }
+
+        .modal-3d .modal-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            background: linear-gradient(135deg, #fff 60%, rgba(255,255,255,0.5));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .modal-3d .form-control {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1.5px solid rgba(255, 255, 255, 0.06);
+            color: #fff;
+            border-radius: 12px;
+            padding: 10px 16px;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+
+        .modal-3d .form-control:focus {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(102, 126, 234, 0.3);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.05);
+            color: #fff;
+        }
+
+        .modal-3d .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.15);
+        }
+
+        .modal-3d .btn-reset {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border: none;
+            border-radius: 12px;
+            padding: 10px 24px;
+            font-weight: 600;
+            color: #fff;
+            transition: all 0.3s ease;
+            transform-style: preserve-3d;
+        }
+
+        .modal-3d .btn-reset:hover {
+            transform: translateY(-2px) translateZ(5px) scale(1.02);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.25);
+            color: #fff;
+        }
+
+        .modal-3d .btn-reset:active {
+            transform: scale(0.97);
+        }
+
+        .modal-3d .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            color: rgba(255, 255, 255, 0.5);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .modal-3d .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+        }
+
+        /* ========== FOOTER ========== */
+        .login-footer {
+            text-align: center;
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.02);
+            position: relative;
+            z-index: 1;
+            transform-style: preserve-3d;
+        }
+
+        .login-footer p {
+            color: rgba(255, 255, 255, 0.08);
+            font-size: 0.6rem;
+            margin: 0;
+            letter-spacing: 0.2px;
+            transform: translateZ(2px);
+        }
+
+        .login-footer i {
+            color: #667eea;
+            margin-right: 4px;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 576px) {
+            .login-container { max-width: 340px; }
+            .login-card { padding: 24px 18px 20px; border-radius: 20px; }
+            .logo-icon { width: 50px; height: 50px; font-size: 1.5rem; border-radius: 14px; }
+            .login-header h1 { font-size: 1.1rem; }
+            .login-header .subtitle { font-size: 0.65rem; }
+            .input-group-custom .form-control { height: 38px; padding: 8px 12px 8px 34px; font-size: 0.78rem; }
+            .input-group-custom .input-icon { left: 10px; font-size: 0.7rem; }
+            .toggle-password { right: 10px; font-size: 0.7rem; }
+            .btn-login { height: 38px; font-size: 0.8rem; padding: 10px; border-radius: 10px; }
+            .form-options .form-check-label, .form-options a { font-size: 0.65rem; }
+            .alert { padding: 6px 12px; font-size: 0.7rem; border-radius: 10px; }
+            .login-footer p { font-size: 0.55rem; }
+            .modal-3d .modal-content { margin: 10px; }
+        }
+
+        @media (max-width: 380px) {
+            .login-container { max-width: 300px; }
+            .login-card { padding: 18px 14px 16px; }
+            .logo-icon { width: 42px; height: 42px; font-size: 1.2rem; }
+            .login-header h1 { font-size: 0.95rem; }
+        }
+
+        /* ========== ANIMATIONS D'ENTRÉE 3D ========== */
+        .form-group {
+            opacity: 0;
+            animation: fadeUp3D 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        .form-group:nth-child(1) { animation-delay: 0.05s; }
+        .form-group:nth-child(2) { animation-delay: 0.1s; }
+        .form-options { animation: fadeUp3D 0.5s ease 0.15s forwards; opacity: 0; }
+        .btn-login { animation: fadeUp3D 0.5s ease 0.2s forwards; opacity: 0; }
+        .login-footer { animation: fadeUp3D 0.5s ease 0.25s forwards; opacity: 0; }
+
+        @keyframes fadeUp3D {
+            0% {
+                opacity: 0;
+                transform: translateY(15px) translateZ(-30px) rotateX(5deg);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) translateZ(0) rotateX(0deg);
+            }
+        }
+
+        /* ========== SCROLLBAR ========== */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.05); border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <!-- ====== FOND 3D ====== -->
+    <div class="bg-3d">
+        <div class="layer">
+            <div class="orb"></div>
+            <div class="orb"></div>
+        </div>
+        <div class="layer">
+            <div class="orb"></div>
+            <div class="orb"></div>
+        </div>
+    </div>
+
+    <!-- ====== PARTICULES 3D ====== -->
+    <div class="particles-3d" id="particles3d"></div>
+
+    <!-- ====== CONTAINER ====== -->
+    <div class="login-container">
+        <div class="login-card">
+
+            <!-- ====== HEADER ====== -->
+            <div class="login-header">
+                <div class="logo-wrapper">
+                    <div class="logo-icon">
+                        <i class="fas fa-store-alt"></i>
+                    </div>
+                    <span class="logo-badge">Admin</span>
+                </div>
+                <h1>Administration</h1>
+                <p class="subtitle">
+                    <i class="fas fa-shield-alt"></i> Accès sécurisé
+                </p>
+            </div>
+
+            <!-- ====== MESSAGES ====== -->
+            <div class="messages-container">
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+                            <i class="fas fa-{% if message.tags == 'success' %}check-circle{% elif message.tags == 'error' %}exclamation-circle{% elif message.tags == 'warning' %}exclamation-triangle{% else %}info-circle{% endif %}"></i>
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            </div>
+
+            <!-- ====== FORMULAIRE ====== -->
+            <form method="post" action="{% url 'dashboard' %}" id="loginForm" novalidate>
+                {% csrf_token %}
+
+                <!-- Champ Utilisateur -->
+                <div class="form-group">
+                    <label for="username">
+                        <i class="fas fa-user"></i> Utilisateur
+                    </label>
+                    <div class="input-group-custom">
+                        <span class="input-icon"><i class="fas fa-user"></i></span>
+                        <input type="text" 
+                               name="username" 
+                               id="username" 
+                               class="form-control" 
+                               placeholder="Nom d'utilisateur"
+                               value="{{ username|default:'' }}"
+                               required 
+                               autofocus>
+                    </div>
+                </div>
+
+                <!-- Champ Mot de passe -->
+                <div class="form-group">
+                    <label for="password">
+                        <i class="fas fa-lock"></i> Mot de passe
+                    </label>
+                    <div class="input-group-custom">
+                        <span class="input-icon"><i class="fas fa-key"></i></span>
+                        <input type="password" 
+                               name="password" 
+                               id="password" 
+                               class="form-control" 
+                               placeholder="Mot de passe"
+                               required>
+                        <button type="button" class="toggle-password" id="togglePassword" 
+                                aria-label="Afficher le mot de passe">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Options -->
+                <div class="form-options">
+                    <div class="form-check" id="rememberMeContainer">
+                        <input type="checkbox" name="remember" id="remember" class="form-check-input">
+                        <label class="form-check-label" for="remember">
+                            <i class="fas fa-check-circle me-1" style="color: #667eea; font-size: 0.6rem;"></i>
+                            Se souvenir de moi
+                        </label>
+                    </div>
+                    <a id="forgotPasswordLink">
+                        <i class="fas fa-question-circle"></i> Mot de passe oublié ?
+                    </a>
+                </div>
+
+                <!-- Next -->
+                <input type="hidden" name="next" value="{{ next }}">
+
+                <!-- Bouton -->
+                <button type="submit" class="btn-login" id="loginBtn">
+                    <span class="shine"></span>
+                    <span class="btn-content">
+                        <span class="spinner"></span>
+                        <span class="btn-text">
+                            <i class="fas fa-sign-in-alt me-2"></i>Se connecter
+                        </span>
+                    </span>
+                </button>
+            </form>
+
+            <!-- ====== FOOTER ====== -->
+            <div class="login-footer">
+                <p><i class="fas fa-shield-alt"></i> Accès réservé aux administrateurs</p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ====== MODAL MOT DE PASSE OUBLIÉ ====== -->
+    <div class="modal fade modal-3d" id="forgotPasswordModal" tabindex="-1" aria-labelledby="forgotPasswordModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="forgotPasswordModalLabel">
+                        <i class="fas fa-key me-2" style="color: #667eea;"></i>
+                        Réinitialiser le mot de passe
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+                </div>
+                <div class="modal-body">
+                    <p style="color: rgba(255,255,255,0.4); font-size: 0.85rem; margin-bottom: 16px;">
+                        Entrez votre adresse email ou votre nom d'utilisateur pour recevoir un lien de réinitialisation.
+                    </p>
+                    <form id="resetPasswordForm" action="#" method="post">
+                        <div class="mb-3">
+                            <label for="resetEmail" class="form-label" style="color: rgba(255,255,255,0.5); font-size: 0.75rem; font-weight: 500;">
+                                <i class="fas fa-envelope me-1" style="color: #667eea;"></i>
+                                Email ou nom d'utilisateur
+                            </label>
+                            <input type="text" class="form-control" id="resetEmail" placeholder="exemple@domaine.com ou nom_utilisateur" required>
+                            <div id="resetFeedback" style="font-size: 0.7rem; margin-top: 6px; display: none;"></div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" style="font-size: 0.8rem;">
+                        <i class="fas fa-times me-1"></i> Annuler
+                    </button>
+                    <button type="button" class="btn btn-reset" id="sendResetLink">
+                        <i class="fas fa-paper-plane me-2"></i>Envoyer le lien
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ====== SCRIPTS ====== -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // ===== PARTICULES 3D =====
+            (function createParticles3D() {
+                const container = document.getElementById('particles3d');
+                for (let i = 0; i < 25; i++) {
+                    const p = document.createElement('div');
+                    p.className = 'particle-3d';
+                    const size = Math.random() * 5 + 2;
+                    p.style.width = size + 'px';
+                    p.style.height = size + 'px';
+                    p.style.left = Math.random() * 100 + '%';
+                    p.style.animationDuration = (Math.random() * 30 + 20) + 's';
+                    p.style.animationDelay = (Math.random() * 25) + 's';
+                    p.style.opacity = (Math.random() * 0.1 + 0.03);
+                    p.style.transform = `translateZ(${Math.random() * 100 - 50}px)`;
+                    container.appendChild(p);
+                }
+            })();
+
+            // ===== TOGGLE PASSWORD =====
+            const toggleBtn = document.getElementById('togglePassword');
+            const passwordInput = document.getElementById('password');
+            const toggleIcon = toggleBtn.querySelector('i');
+
+            toggleBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const type = passwordInput.type === 'password' ? 'text' : 'password';
+                passwordInput.type = type;
+                toggleIcon.className = type === 'password' ? 'fas fa-eye' : 'fas fa-eye-slash';
+                passwordInput.focus();
+            });
+
+            // ===== RIPPLE 3D =====
+            const loginBtn = document.getElementById('loginBtn');
+            loginBtn.addEventListener('click', function(e) {
+                const rect = this.getBoundingClientRect();
+                const ripple = document.createElement('span');
+                ripple.style.position = 'absolute';
+                ripple.style.borderRadius = '50%';
+                ripple.style.background = 'rgba(255,255,255,0.12)';
+                ripple.style.pointerEvents = 'none';
+                ripple.style.transform = 'scale(0) translateZ(10px)';
+                ripple.style.transformStyle = 'preserve-3d';
+                const size = Math.max(rect.width, rect.height);
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = (e.clientX - rect.left - size/2) + 'px';
+                ripple.style.top = (e.clientY - rect.top - size/2) + 'px';
+                ripple.style.animation = 'ripple3D 0.6s ease-out';
+                this.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 600);
+            });
+
+            // inject keyframes for ripple 3D
+            const styleSheet = document.createElement("style");
+            styleSheet.textContent = `
+                @keyframes ripple3D {
+                    0% { transform: scale(0) translateZ(10px); opacity: 1; }
+                    100% { transform: scale(3) translateZ(-20px); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(styleSheet);
+
+            // ===== LOADING =====
+            const form = document.getElementById('loginForm');
+            form.addEventListener('submit', function() {
+                const btn = document.getElementById('loginBtn');
+                btn.classList.add('loading');
+                btn.disabled = true;
+            });
+
+            // ===== AUTO-DISMISS ALERTES =====
+            document.querySelectorAll('.alert').forEach(function(alert) {
+                setTimeout(() => {
+                    const close = alert.querySelector('.btn-close');
+                    if (close) close.click();
+                }, 4000);
+            });
+
+            // ===== VALIDATION LÉGÈRE =====
+            document.querySelectorAll('.form-control').forEach(inp => {
+                inp.addEventListener('blur', function() {
+                    if (this.value.trim() === '' && this.hasAttribute('required')) {
+                        this.classList.add('error');
+                    } else {
+                        this.classList.remove('error');
+                    }
+                });
+                inp.addEventListener('input', function() {
+                    if (this.value.trim() !== '') this.classList.remove('error');
+                });
+            });
+
+            // ===== SUIVI SOURIS POUR EFFET 3D SUR LA CARTE =====
+            const card = document.querySelector('.login-card');
+            let isHovering = false;
+
+            card.addEventListener('mouseenter', () => { isHovering = true; });
+            card.addEventListener('mouseleave', () => {
+                isHovering = false;
+                card.style.transform = 'rotateX(0deg) rotateY(0deg) translateZ(0px)';
+            });
+
+            card.addEventListener('mousemove', (e) => {
+                if (!isHovering) return;
+                const rect = card.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width - 0.5;
+                const y = (e.clientY - rect.top) / rect.height - 0.5;
+                const rotateX = y * -8;
+                const rotateY = x * 8;
+                card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(10px)`;
+            });
+
+            // ===== FONCTIONNALITÉ "SE SOUVENIR DE MOI" =====
+            const rememberCheckbox = document.getElementById('remember');
+            
+            // Charger l'état sauvegardé
+            const savedRemember = localStorage.getItem('rememberMe');
+            if (savedRemember === 'true') {
+                rememberCheckbox.checked = true;
+                // Optionnel : pré-remplir le nom d'utilisateur
+                const savedUsername = localStorage.getItem('savedUsername');
+                if (savedUsername) {
+                    document.getElementById('username').value = savedUsername;
+                }
+            }
+
+            // Sauvegarder l'état lors du changement
+            rememberCheckbox.addEventListener('change', function() {
+                localStorage.setItem('rememberMe', this.checked);
+                if (this.checked) {
+                    const username = document.getElementById('username').value;
+                    if (username) {
+                        localStorage.setItem('savedUsername', username);
+                    }
+                } else {
+                    localStorage.removeItem('savedUsername');
+                }
+            });
+
+            // Sauvegarder le nom d'utilisateur lors de la soumission si coché
+            form.addEventListener('submit', function() {
+                if (rememberCheckbox.checked) {
+                    const username = document.getElementById('username').value;
+                    if (username) {
+                        localStorage.setItem('savedUsername', username);
+                    }
+                }
+            });
+
+            // Mettre à jour le nom d'utilisateur sauvegardé quand il change
+            document.getElementById('username').addEventListener('change', function() {
+                if (rememberCheckbox.checked && this.value) {
+                    localStorage.setItem('savedUsername', this.value);
+                }
+            });
+
+            // ===== FONCTIONNALITÉ "MOT DE PASSE OUBLIÉ" =====
+            const forgotPasswordLink = document.getElementById('forgotPasswordLink');
+            const forgotModal = new bootstrap.Modal(document.getElementById('forgotPasswordModal'));
+            const sendResetLinkBtn = document.getElementById('sendResetLink');
+            const resetEmailInput = document.getElementById('resetEmail');
+            const resetFeedback = document.getElementById('resetFeedback');
+
+            forgotPasswordLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                forgotModal.show();
+                resetEmailInput.value = '';
+                resetEmailInput.classList.remove('is-valid', 'is-invalid');
+                resetFeedback.style.display = 'none';
+                resetFeedback.className = '';
+            });
+
+            sendResetLinkBtn.addEventListener('click', function() {
+                const email = resetEmailInput.value.trim();
+                
+                if (!email) {
+                    resetEmailInput.classList.add('is-invalid');
+                    resetEmailInput.classList.remove('is-valid');
+                    resetFeedback.style.display = 'block';
+                    resetFeedback.className = 'text-danger';
+                    resetFeedback.innerHTML = '<i class="fas fa-exclamation-circle me-1"></i> Veuillez entrer votre email ou nom d\'utilisateur.';
+                    return;
+                }
+
+                // Simulation d'envoi
+                sendResetLinkBtn.disabled = true;
+                sendResetLinkBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i> Envoi en cours...';
+
+                // Simuler un appel API
+                setTimeout(function() {
+                    resetEmailInput.classList.add('is-valid');
+                    resetEmailInput.classList.remove('is-invalid');
+                    resetFeedback.style.display = 'block';
+                    resetFeedback.className = 'text-success';
+                    resetFeedback.innerHTML = '<i class="fas fa-check-circle me-1"></i> Un lien de réinitialisation a été envoyé à votre adresse email.';
+                    
+                    sendResetLinkBtn.disabled = false;
+                    sendResetLinkBtn.innerHTML = '<i class="fas fa-paper-plane me-2"></i>Envoyer le lien';
+                    
+                    // Fermer la modale après 3 secondes
+                    setTimeout(function() {
+                        forgotModal.hide();
+                        // Réinitialiser pour la prochaine fois
+                        setTimeout(() => {
+                            resetEmailInput.value = '';
+                            resetEmailInput.classList.remove('is-valid', 'is-invalid');
+                            resetFeedback.style.display = 'none';
+                            resetFeedback.className = '';
+                        }, 500);
+                    }, 3000);
+                }, 1500);
+            });
+
+            // Valider l'email avec la touche Entrée
+            resetEmailInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    sendResetLinkBtn.click();
+                }
+            });
+
+            // Réinitialiser les validations lors de la saisie
+            resetEmailInput.addEventListener('input', function() {
+                if (this.value.trim()) {
+                    this.classList.remove('is-invalid');
+                    resetFeedback.style.display = 'none';
+                }
+            });
+
+            // Réinitialiser le formulaire quand la modale est fermée
+            document.getElementById('forgotPasswordModal').addEventListener('hidden.bs.modal', function() {
+                resetEmailInput.value = '';
+                resetEmailInput.classList.remove('is-valid', 'is-invalid');
+                resetFeedback.style.display = 'none';
+                resetFeedback.className = '';
+                sendResetLinkBtn.disabled = false;
+                sendResetLinkBtn.innerHTML = '<i class="fas fa-paper-plane me-2"></i>Envoyer le lien';
+            });
+
+        });
+    </script>
+
+</body>
+</html>

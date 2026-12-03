@@ -1,0 +1,51 @@
+{% load static %}
+<div class="col-6 col-md-4 col-lg-3">
+    <div class="card h-100">
+        <div class="position-relative">
+            {% if produit.image %}
+            <img src="{{ produit.image.url }}" class="card-img-top product-img" alt="{{ produit.nom }}">
+            {% else %}
+            <div class="card-img-top product-img bg-light d-flex align-items-center justify-content-center">
+                <i class="bi bi-image text-muted" style="font-size:3rem"></i>
+            </div>
+            {% endif %}
+            {% if produit.en_promotion %}
+            <span class="badge badge-promo position-absolute top-0 end-0 m-2">-{{ produit.reduction_pourcent }}%</span>
+            {% endif %}
+            {% if produit.vedette %}
+            <span class="badge bg-warning text-dark position-absolute top-0 start-0 m-2">⭐ Vedette</span>
+            {% endif %}
+        </div>
+        <div class="card-body d-flex flex-column">
+            <p class="text-muted small mb-1">{{ produit.categorie.nom }}</p>
+            <h6 class="card-title fw-bold">
+                <a href="{{ produit.get_absolute_url }}" class="text-dark text-decoration-none">{{ produit.nom }}</a>
+            </h6>
+            <div class="mt-auto">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <span class="fw-bold text-danger fs-5">{{ produit.prix_actuel }} BIF</span>
+                    {% if produit.en_promotion %}
+                    <span class="text-muted small text-decoration-line-through">{{ produit.prix }} BIF</span>
+                    {% endif %}
+                </div>
+                {% if produit.en_stock %}
+                <span class="badge bg-success-subtle text-success small">En stock ({{ produit.stock }})</span>
+                {% else %}
+                <span class="badge bg-danger-subtle text-danger small">Rupture de stock</span>
+                {% endif %}
+            </div>
+        </div>
+        <div class="card-footer bg-transparent border-0 pb-3">
+            <div class="d-flex gap-2">
+                <a href="{{ produit.get_absolute_url }}" class="btn btn-outline-secondary btn-sm flex-fill">
+                    <i class="bi bi-eye"></i> Voir
+                </a>
+                {% if produit.en_stock %}
+                <a href="{% url 'ajouter_panier' produit.id %}" class="btn btn-primary btn-sm flex-fill">
+                    <i class="bi bi-cart-plus"></i> Ajouter
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>

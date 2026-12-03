@@ -1,0 +1,128 @@
+[
+  {
+    "model": "store.categorie",
+    "pk": 1,
+    "fields": {
+      "nom": "Électronique",
+      "slug": "electronique",
+      "description": "Smartphones, ordinateurs, accessoires tech"
+    }
+  },
+  {
+    "model": "store.categorie",
+    "pk": 2,
+    "fields": {
+      "nom": "Vêtements",
+      "slug": "vetements",
+      "description": "Mode homme, femme et enfant"
+    }
+  },
+  {
+    "model": "store.categorie",
+    "pk": 3,
+    "fields": {
+      "nom": "Alimentation",
+      "slug": "alimentation",
+      "description": "Produits alimentaires locaux et importés"
+    }
+  },
+  {
+    "model": "store.categorie",
+    "pk": 4,
+    "fields": {
+      "nom": "Maison & Jardin",
+      "slug": "maison-jardin",
+      "description": "Mobilier, décoration et jardinage"
+    }
+  },
+  {
+    "model": "store.produit",
+    "pk": 1,
+    "fields": {
+      "categorie": 1,
+      "nom": "Smartphone Samsung Galaxy A54",
+      "slug": "smartphone-samsung-galaxy-a54",
+      "description": "Écran 6.4 pouces Super AMOLED, 128 Go de stockage, caméra 50MP, batterie 5000mAh. Parfait pour une utilisation quotidienne.",
+      "prix": "350000.00",
+      "prix_promo": "299000.00",
+      "stock": 15,
+      "disponible": true,
+      "vedette": true
+    }
+  },
+  {
+    "model": "store.produit",
+    "pk": 2,
+    "fields": {
+      "categorie": 1,
+      "nom": "Casque Bluetooth JBL Tune 510BT",
+      "slug": "casque-bluetooth-jbl-tune-510bt",
+      "description": "Casque sans fil avec 40h d'autonomie, son puissant et basses profondes. Compatible iOS et Android.",
+      "prix": "45000.00",
+      "prix_promo": null,
+      "stock": 30,
+      "disponible": true,
+      "vedette": false
+    }
+  },
+  {
+    "model": "store.produit",
+    "pk": 3,
+    "fields": {
+      "categorie": 2,
+      "nom": "T-shirt Coton Premium Homme",
+      "slug": "t-shirt-coton-premium-homme",
+      "description": "T-shirt 100% coton égyptien, coupe moderne et confortable. Disponible en plusieurs couleurs.",
+      "prix": "15000.00",
+      "prix_promo": "12000.00",
+      "stock": 50,
+      "disponible": true,
+      "vedette": false
+    }
+  },
+  {
+    "model": "store.produit",
+    "pk": 4,
+    "fields": {
+      "categorie": 3,
+      "nom": "Café Kirundo Bio 500g",
+      "slug": "cafe-kirundo-bio-500g",
+      "description": "Café arabica 100% naturel cultivé dans la province de Kirundo. Torréfaction artisanale, arômes exceptionnels.",
+      "prix": "8500.00",
+      "prix_promo": null,
+      "stock": 100,
+      "disponible": true,
+      "vedette": true
+    }
+  },
+  {
+    "model": "store.produit",
+    "pk": 5,
+    "fields": {
+      "categorie": 4,
+      "nom": "Ventilateur de table 16 pouces",
+      "slug": "ventilateur-table-16-pouces",
+      "description": "Ventilateur puissant 3 vitesses, rotation à 90°, silencieux. Idéal pour le bureau et la chambre.",
+      "prix": "25000.00",
+      "prix_promo": null,
+      "stock": 20,
+      "disponible": true,
+      "vedette": false
+    }
+  },
+  {
+    "model": "store.produit",
+    "pk": 6,
+    "fields": {
+      "categorie": 1,
+      "nom": "Chargeur Rapide USB-C 65W",
+      "slug": "chargeur-rapide-usb-c-65w",
+      "description": "Chargeur universel compatible avec tous les appareils USB-C. Charge votre téléphone à 0% en moins d'une heure.",
+      "prix": "18000.00",
+      "prix_promo": "15000.00",
+      "stock": 45,
+      "disponible": true,
+      "vedette": false
+    }
+  }
+]

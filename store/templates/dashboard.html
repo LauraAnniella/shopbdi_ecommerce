@@ -1,0 +1,73 @@
+
+{% extends "index.html" %}
+
+
+{% block content %}
+
+<!-- ====== MAIN CONTENT ====== -->
+   <main class="main-content">
+
+        <!-- ====== HEADER ====== -->
+        
+
+        <!-- ====== STATS ====== -->
+        <div class="stats-grid">
+            <a href="#avis" class="stat-card">
+                <div class="stat-icon pink"><i class="fas fa-star"></i></div>
+                <div class="stat-label">Avis</div>
+                <div class="stat-value">247</div>
+            </a>
+            <a href="#categories" class="stat-card">
+                <div class="stat-icon red"><i class="fas fa-tags"></i></div>
+                <div class="stat-label">Catégories</div>
+                <div class="stat-value">12</div>
+            </a>
+            <a href="#commandes" class="stat-card">
+                <div class="stat-icon green"><i class="fas fa-shopping-bag"></i></div>
+                <div class="stat-label">Commandes</div>
+                <div class="stat-value">1,284</div>
+            </a>
+            <a href="#wishlist" class="stat-card">
+                <div class="stat-icon cyan"><i class="fas fa-heart"></i></div>
+                <div class="stat-label">Liste souhaits</div>
+                <div class="stat-value">189</div>
+            </a>
+            <a href="#produits" class="stat-card">
+                <div class="stat-icon orange"><i class="fas fa-box"></i></div>
+                <div class="stat-label">Produits</div>
+                <div class="stat-value">156</div>
+            </a>
+            <a href="#profils" class="stat-card">
+                <div class="stat-icon purple"><i class="fas fa-users"></i></div>
+                <div class="stat-label">Profils</div>
+                <div class="stat-value">342</div>
+            </a>
+            <a href="#stock" class="stat-card">
+                <div class="stat-icon blue"><i class="fas fa-boxes"></i></div>
+                <div class="stat-label">Stock</div>
+                <div class="stat-value">2,871</div>
+            </a>
+        </div>
+
+        <!-- ====== CHARTS ====== -->
+        <div class="charts-grid">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h6><i class="fas fa-chart-bar me-2" style="color: #667eea;"></i>Ventes mensuelles</h6>
+                    <span style="font-size:0.6rem;color:rgba(255,255,255,0.15);">2025</span>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="salesChart"></canvas>
+                </div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h6><i class="fas fa-chart-pie me-2" style="color: #a78bfa;"></i>Répartition catégories</h6>
+                    <span style="font-size:0.6rem;color:rgba(255,255,255,0.15);">Top 5</span>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="categoryChart"></canvas>
+                </div>
+            </div>
+    
+{% endblock %}

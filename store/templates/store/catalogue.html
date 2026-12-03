@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+
+{% block title %}Catalogue - ShopSCD{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row g-4">
+        <!-- FILTRES SIDEBAR -->
+        <div class="col-lg-3">
+            <div class="card p-3">
+                <h5 class="fw-bold mb-3"><i class="bi bi-funnel me-2"></i>Filtres</h5>
+                <form method="get">
+                    <!-- Catégories -->
+                    <div class="mb-4">
+                        <h6 class="fw-semibold text-muted">Catégories</h6>
+                        <ul class="list-unstyled">
+                            <li>
+                                <a href="{% url 'catalogue' %}" class="text-decoration-none {% if not categorie_active %}fw-bold text-primary{% else %}text-dark{% endif %}">
+                                    Toutes les catégories
+                                </a>
+                            </li>
+                            {% for cat in categories %}
+                            <li>
+                                <a href="{% url 'catalogue' %}?categorie={{ cat.slug }}" class="text-decoration-none {% if categorie_active.slug == cat.slug %}fw-bold text-primary{% else %}text-dark{% endif %}">
+                                    {{ cat.nom }} <span class="text-muted small">({{ cat.produits.count }})</span>
+                                </a>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+
+                    <!-- Prix -->
+                    <div class="mb-3">
+                        <h6 class="fw-semibold text-muted">Prix (BIF)</h6>
+                        <div class="d-flex gap-2">
+                            <input type="number" name="prix_min" class="form-control form-control-sm" placeholder="Min" value="{{ request.GET.prix_min }}">
+                            <input type="number" name="prix_max" class="form-control form-control-sm" placeholder="Max" value="{{ request.GET.prix_max }}">
+                        </div>
+                    </div>
+
+                    <!-- Promo -->
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="promo" id="promo" value="1" {% if request.GET.promo %}checked{% endif %}>
+                            <label class="form-check-label" for="promo">🔥 En promotion</label>
+                        </div>
+                    </div>
+
+                    {% if categorie_active %}
+                    <input type="hidden" name="categorie" value="{{ categorie_active.slug }}">
+                    {% endif %}
+                    {% if recherche %}
+                    <input type="hidden" name="q" value="{{ recherche }}">
+                    {% endif %}
+
+                    <button type="submit" class="btn btn-primary w-100 btn-sm">Appliquer</button>
+                    <a href="{% url 'catalogue' %}" class="btn btn-outline-secondary w-100 btn-sm mt-2">Réinitialiser</a>
+                </form>
+            </div>
+        </div>
+
+        <!-- PRODUITS -->
+        <div class="col-lg-9">
+            <!-- En-tête -->
+            <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                <div>
+                    <h4 class="fw-bold mb-0">
+                        {% if categorie_active %}{{ categorie_active.nom }}
+                        {% elif recherche %}Résultats pour "{{ recherche }}"
+                        {% else %}Tous les produits{% endif %}
+                    </h4>
+                    <small class="text-muted">{{ total_produits }} produit{{ total_produits|pluralize }}</small>
+                </div>
+                <!-- Tri -->
+                <form method="get" class="d-flex align-items-center gap-2">
+                    {% if request.GET.categorie %}<input type="hidden" name="categorie" value="{{ request.GET.categorie }}">{% endif %}
+                    {% if request.GET.q %}<input type="hidden" name="q" value="{{ request.GET.q }}">{% endif %}
+                    <select name="tri" class="form-select form-select-sm" style="width:auto" onchange="this.form.submit()">
+                        <option value="-created_at" {% if tri == '-created_at' %}selected{% endif %}>Plus récents</option>
+                        <option value="prix_asc" {% if tri == 'prix_asc' %}selected{% endif %}>Prix croissant</option>
+                        <option value="prix_desc" {% if tri == 'prix_desc' %}selected{% endif %}>Prix décroissant</option>
+                        <option value="nom" {% if tri == 'nom' %}selected{% endif %}>Nom A-Z</option>
+                    </select>
+                </form>
+            </div>
+
+            {% if produits %}
+            <div class="row g-4">
+                {% for produit in produits %}
+                {% include 'store/partials/carte_produit.html' %}
+                {% endfor %}
+            </div>
+
+            <!-- Pagination -->
+            {% if produits.has_other_pages %}
+            <nav class="mt-4">
+                <ul class="pagination justify-content-center">
+                    {% if produits.has_previous %}
+                    <li class="page-item"><a class="page-link" href="?page={{ produits.previous_page_number }}&tri={{ tri }}&categorie={{ request.GET.categorie }}">‹</a></li>
+                    {% endif %}
+                    {% for i in produits.paginator.page_range %}
+                    <li class="page-item {% if produits.number == i %}active{% endif %}">
+                        <a class="page-link" href="?page={{ i }}&tri={{ tri }}&categorie={{ request.GET.categorie }}">{{ i }}</a>
+                    </li>
+                    {% endfor %}
+                    {% if produits.has_next %}
+                    <li class="page-item"><a class="page-link" href="?page={{ produits.next_page_number }}&tri={{ tri }}&categorie={{ request.GET.categorie }}">›</a></li>
+                    {% endif %}
+                </ul>
+            </nav>
+            {% endif %}
+
+            {% else %}
+            <div class="text-center py-5">
+                <i class="bi bi-search text-muted" style="font-size:4rem"></i>
+                <h4 class="mt-3 text-muted">Aucun produit trouvé</h4>
+                <p class="text-muted">Essayez de modifier vos filtres ou votre recherche.</p>
+                <a href="{% url 'catalogue' %}" class="btn btn-primary">Voir tout le catalogue</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

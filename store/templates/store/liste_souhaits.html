@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Mes Souhaits - ShopSCD{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h2 class="fw-bold mb-4"><i class="bi bi-heart-fill text-danger me-2"></i>Ma Liste de Souhaits</h2>
+
+    {% if souhaits %}
+    <div class="row g-4">
+        {% for souhait in souhaits %}
+        {% with produit=souhait.produit %}
+        <div class="col-6 col-md-4 col-lg-3">
+            <div class="card h-100">
+                {% if produit.image %}
+                <img src="{{ produit.image.url }}" class="card-img-top product-img" alt="{{ produit.nom }}">
+                {% endif %}
+                <div class="card-body">
+                    <h6 class="fw-bold"><a href="{{ produit.get_absolute_url }}" class="text-dark text-decoration-none">{{ produit.nom }}</a></h6>
+                    <p class="text-danger fw-bold">{{ produit.prix_actuel }} BIF</p>
+                </div>
+                <div class="card-footer d-flex gap-2">
+                    {% if produit.en_stock %}
+                    <a href="{% url 'ajouter_panier' produit.id %}" class="btn btn-primary btn-sm flex-fill">
+                        <i class="bi bi-cart-plus"></i> Panier
+                    </a>
+                    {% endif %}
+                    <a href="{% url 'toggle_souhait' produit.id %}" class="btn btn-outline-danger btn-sm">
+                        <i class="bi bi-heart-fill"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endwith %}
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+        <i class="bi bi-heart text-muted" style="font-size:5rem"></i>
+        <h4 class="mt-3 text-muted">Votre liste de souhaits est vide</h4>
+        <a href="{% url 'catalogue' %}" class="btn btn-primary mt-3">Découvrir nos produits</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

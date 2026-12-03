@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Mon Profil - ShopSCD{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card text-center p-4">
+                {% if profil.avatar %}
+                <img src="{{ profil.avatar.url }}" class="rounded-circle mx-auto mb-3" style="width:120px;height:120px;object-fit:cover">
+                {% else %}
+                <div class="rounded-circle bg-primary d-flex align-items-center justify-content-center mx-auto mb-3" style="width:120px;height:120px">
+                    <span class="text-white fs-1 fw-bold">{{ user.username|first|upper }}</span>
+                </div>
+                {% endif %}
+                <h4 class="fw-bold">{{ user.get_full_name|default:user.username }}</h4>
+                <p class="text-muted">{{ user.email }}</p>
+                <div class="d-flex justify-content-center gap-3 mt-2">
+                    <a href="{% url 'mes_commandes' %}" class="btn btn-sm btn-outline-primary">
+                        <i class="bi bi-bag me-1"></i>Commandes
+                    </a>
+                    <a href="{% url 'liste_souhaits' %}" class="btn btn-sm btn-outline-danger">
+                        <i class="bi bi-heart me-1"></i>Souhaits
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header fw-bold"><i class="bi bi-pencil me-2"></i>Modifier mon profil</div>
+                <div class="card-body">
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        {{ form|crispy }}
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-save me-2"></i>Enregistrer
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
